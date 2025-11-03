@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Membership Registration Form</title>
+  <style>
+  /* Reset box sizing */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    padding: 50px 10px;
+    margin: 0;
+  }
+
+  form {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    max-width: 400px;
+    width: 100%;
+  }
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 22px;
+  }
+
+  p.description {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* For the Membership Type radio buttons row */
+  .membership-type {
+    margin-bottom: 15px;
+  }
+
+  .membership-type label {
+    font-weight: 600;
+  }
+
+  .radio-group,
+  .checkbox-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 5px;
+  }
+
+  /* Radio & checkbox shared styles */
+  input[type="radio"],
+  input[type="checkbox"] {
+    margin-right: 6px;
+    cursor: pointer;
+  }
+
+  /* Interests heading */
+  .interests label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 15px;
+    display: block;
+  }
+
+  /* Checkbox grid for Favorite Sports */
+  .favorite-sports {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(100px, 1fr));
+    gap: 8px 12px;
+    margin: 8px 0 15px 0;
+  }
+
+  .favorite-sports label {
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Terms & conditions */
+  .terms {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    user-select: none;
+  }
+
+  .terms input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+  }
+
+  /* Submit button */
+  button {
+    width: 100%;
+    background-color: #0066ff;
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #0051cc;
+  }
+</style>
+</head>
+<body>
+  <form action="#" method="POST" novalidate>
+    <h2>Membership Registration Form</h2>
+    <p class="description">Please fill out the form below to become a member.</p>
+
+    <div class="input-row">
+      <div style="flex: 1;">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required />
+      </div>
+      <div style="flex: 1;">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required />
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div style="flex: 1;">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required />
+      </div>
+      <div style="flex: 1;">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" />
+      </div>
+    </div>
+
+    <label for="address1">Address Line 1</label>
+    <input type="text" id="address1" name="address1" placeholder="Enter your address line 1" required />
+
+    <label for="address2">Address Line 2</label>
+    <input type="text" id="address2" name="address2" placeholder="Enter your address line 2" />
+
+    <label for="country">Country</label>
+    <select id="country" name="country" required>
+      <option value="" disabled selected>Choose your country</option>
+      <option>United States of America</option>
+      <option>Canada</option>
+      <option>United Kingdom</option>
+      <option>Australia</option>
+      <option>Other</option>
+    </select>
+
+    <div class="membership-type">
+      <label>Membership Type</label>
+      <div class="radio-group">
+        <label><input type="radio" name="membershipType" value="Basic" required /> Basic</label>
+        <label><input type="radio" name="membershipType" value="Premium" /> Premium</label>
+        <label><input type="radio" name="membershipType" value="Elite" /> Elite</label>
+      </div>
+    </div>
+
+    <div class="interests">
+      <label>Interests</label>
+      <label style="font-weight: 600; margin-top: 10px;">Favorite Sports</label>
+      <div class="favorite-sports">
+        <label><input type="checkbox" name="sports" value="Football" /> Football</label>
+        <label><input type="checkbox" name="sports" value="Basketball" /> Basketball</label>
+        <label><input type="checkbox" name="sports" value="Baseball" /> Baseball</label>
+        <label><input type="checkbox" name="sports" value="Hockey" /> Hockey</label>
+        <label><input type="checkbox" name="sports" value="Soccer" /> Soccer</label>
+        <label><input type="checkbox" name="sports" value="Other" /> Other</label>
+      </div>
+    </div>
+
+    <label for="reason">Why do you want to become a member?</label>
+    <textarea id="reason" name="reason" placeholder="Please tell us why you want to join"></textarea>
+
+    <div class="terms">
+      <input type="checkbox" id="agree" name="agree" required />
+      <label for="agree">I agree to the terms and conditions.</label>
+    </div>
+
+    <button type="submit">Submit Registration</button>
+  </form>
+</body>
+
+</html>
